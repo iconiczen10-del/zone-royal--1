@@ -1,0 +1,16 @@
+{
+  "name": "zone-royale",
+  "version": "1.9.1",
+  "description": "2D Battle Royale game with shrinking zone, bots, weapons, and stats",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "lint": "node -c server.js",
+    "build": "echo 'No build step required'"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

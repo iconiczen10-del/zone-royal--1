@@ -1,0 +1,8 @@
+{
+  "name": "Zone Royale",
+  "description": "Drop into a 2D battlefield, loot weapons, eliminate bots, and survive the shrinking zone to be the last one standing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

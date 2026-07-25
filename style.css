@@ -1,0 +1,265 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #111111; overflow: hidden; font-family: 'Segoe UI', Arial, sans-serif; }
+canvas { display: block; cursor: crosshair; }
+
+/* Start Screen (Default / Standard OG Theme) */
+#startScreen {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.92);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  z-index: 100; color: white;
+}
+#startScreen h1 {
+  color: #ffaa00; font-size: 48px; margin-bottom: 10px;
+  text-shadow: none;
+}
+#startScreen p { color: #cccccc; font-size: 16px; margin-bottom: 20px; max-width: 500px; text-align: center; line-height: 1.6; }
+.bot-select { margin-bottom: 25px; display: flex; align-items: center; gap: 15px; flex-wrap: wrap; justify-content: center; }
+.bot-select label { color: #aaaaaa; font-size: 18px; text-shadow: none; }
+.bot-select select {
+  padding: 8px 15px; font-size: 18px; background: #222222; color: #ffffff;
+  border: 1px solid #555555; border-radius: 6px; cursor: pointer;
+  box-shadow: none;
+}
+#startBtn {
+  padding: 15px 50px; font-size: 22px; font-weight: bold;
+  background: #ffaa00;
+  border: none; border-radius: 8px; color: #000000; cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s;
+  box-shadow: none;
+  text-shadow: none;
+}
+#startBtn:hover { transform: scale(1.05); background: #ffbb22; }
+#controls { color: #88aacc; font-size: 13px; margin-top: 20px; text-align: center; line-height: 1.8; }
+
+/* Version History on Start Screen */
+.version-history {
+  margin-top: 25px;
+  max-width: 550px;
+  width: 90%;
+  text-align: left;
+  color: #cccccc;
+  background: rgba(20, 20, 20, 0.9);
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px solid #444444;
+  box-shadow: none;
+  max-height: 300px;
+  overflow-y: auto;
+}
+.version-history h3 { color: #ffaa00; margin-bottom: 12px; font-size: 18px; text-align: center; text-shadow: none; }
+.version-history ul { list-style: none; padding-left: 0; margin: 0; }
+.version-history li { margin-bottom: 8px; font-size: 14px; line-height: 1.5; padding-left: 10px; border-left: 2px solid #ffaa00; }
+.version-history li strong { color: #ffaa00; }
+
+/* Game Over Screen */
+#gameOver {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.88); display: none; flex-direction: column;
+  align-items: center; justify-content: center; z-index: 100;
+}
+#gameOver h1 { font-size: 56px; margin-bottom: 10px; text-shadow: none; color: #ff4444; }
+#gameOver .placement { color: #cccccc; font-size: 24px; margin-bottom: 30px; }
+
+/* Inventory Screen */
+#inventoryScreen {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.8); display: none; z-index: 200;
+  justify-content: center; align-items: center;
+}
+#inventoryScreen .panel {
+  background: #222222; border: 1px solid #444444; border-radius: 12px;
+  padding: 30px; max-width: 600px; width: 90%; color: #cccccc;
+  display: flex; flex-direction: column; gap: 20px;
+  max-height: 80vh; overflow-y: auto;
+  box-shadow: none;
+}
+.inv-title { text-align: center; font-size: 24px; color: #ffaa00; font-weight: bold; text-shadow: none; }
+.inv-slot { display: flex; align-items: center; gap: 15px; margin-bottom: 10px; padding: 8px; background: rgba(255,255,255,0.05); border-radius: 8px; border: 1px solid #333333; }
+.inv-weapon-name { flex: 2; font-weight: bold; }
+.inv-ammo { flex: 1; font-size: 14px; color: #aaaaaa; }
+.inv-btn { background: #ff4444; color: white; border: none; padding: 5px 15px; border-radius: 5px; cursor: pointer; font-weight: bold; box-shadow: none; }
+.inv-btn:hover { background: #ff6666; }
+.inv-btn:disabled { background: #444444; cursor: not-allowed; box-shadow: none; }
+.stats-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+.stat { background: rgba(255,255,255,0.05); padding: 8px 12px; border-radius: 6px; text-align: center; min-width: 70px; border: 1px solid #333333; }
+.stat-value { font-size: 20px; font-weight: bold; color: #ffaa00; text-shadow: none; }
+.stat-label { font-size: 12px; color: #aaaaaa; }
+.close-inv { margin-top: 15px; background: #ffaa00; color: #000000; border: none; padding: 10px; border-radius: 8px; font-size: 16px; cursor: pointer; width: 100%; box-shadow: none; font-weight: bold; }
+
+/* Match Report Overlay */
+#matchReport {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.85); display: none; z-index: 300;
+  justify-content: center; align-items: center; overflow-y: auto;
+}
+#matchReport .report-panel {
+  background: #222222;
+  border: 1px solid #444444; border-radius: 12px;
+  padding: 30px; max-width: 700px; width: 90%;
+  color: #cccccc; max-height: 90vh; overflow-y: auto;
+  box-shadow: none;
+}
+#reportTitle {
+  text-align: center; font-size: 40px; margin-bottom: 20px;
+  color: #ffaa00; text-shadow: none;
+}
+.report-section {
+  margin-bottom: 25px;
+  background: rgba(255,255,255,0.03);
+  border-radius: 8px; padding: 15px;
+  border: 1px solid #333333;
+}
+.report-section h2 {
+  color: #ffaa00; font-size: 20px; margin-bottom: 10px;
+  border-bottom: 1px solid #444444; padding-bottom: 5px;
+  text-shadow: none;
+}
+.report-row {
+  display: flex; justify-content: space-between; padding: 5px 0;
+  font-size: 16px;
+}
+.report-row span:last-child { color: #ffffff; font-weight: bold; }
+.report-weapon-list {
+  display: flex; flex-wrap: wrap; gap: 15px; margin-top: 8px;
+}
+.report-weapon-entry {
+  background: rgba(255,255,255,0.05); padding: 8px 12px; border-radius: 6px;
+  font-size: 14px; border: 1px solid #333333;
+}
+.report-weapon-entry strong { color: #ffaa00; }
+.report-play-btn {
+  display: block; margin: 20px auto 0;
+  padding: 12px 40px; font-size: 20px; font-weight: bold;
+  background: #ffaa00;
+  border: none; border-radius: 8px; color: #000000; cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s; box-shadow: none;
+}
+.report-play-btn:hover { transform: scale(1.05); background: #ffbb22; }
+
+/* Settings Gear + FPS Counter */
+#settingsGear {
+  position: fixed; top: 10px; left: 10px; z-index: 50;
+  font-size: 22px; cursor: pointer; color: #aaaaaa;
+  user-select: none; transition: transform 0.2s; text-shadow: none;
+}
+#settingsGear:hover { color: #ffffff; transform: rotate(30deg); }
+
+#fpsDisplay {
+  position: fixed; top: 40px; left: 12px; z-index: 50;
+  color: #88ff00; font-size: 13px; font-family: monospace; font-weight: bold;
+  display: none; background: rgba(0,0,0,0.8);
+  border: 1px solid #555555; padding: 3px 8px; border-radius: 4px; pointer-events: none;
+}
+
+.settings-dropdown {
+  position: fixed; top: 40px; left: 10px; z-index: 55;
+  background: rgba(20,20,20,0.95); border: 1px solid #444444;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5); border-radius: 6px;
+  padding: 8px 0; display: none; min-width: 160px;
+}
+.settings-dropdown .setting-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 14px; color: #cccccc; font-size: 13px; }
+.settings-dropdown .setting-row:hover { background: rgba(255,255,255,0.1); }
+.settings-dropdown .toggle-btn { background: #333333; color: #aaaaaa; border: none; padding: 4px 12px; border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: bold; }
+.settings-dropdown .toggle-btn.on { background: #44cc44; color: #000000; box-shadow: none; }
+
+
+/* =========================================================
+   NEON CHAOS THEME OVERRIDES (Active only when body has .neon-theme)
+   ========================================================= */
+body.neon-theme {
+  background: #050010;
+}
+body.neon-theme #startScreen {
+  background: radial-gradient(circle at center, #1a0033 0%, #050010 100%);
+}
+body.neon-theme #startScreen h1 {
+  color: #ff00ff; text-shadow: 0 0 20px #ff00ff, 0 0 40px #00ffff;
+}
+body.neon-theme #startScreen p {
+  color: #00ffff; text-shadow: 0 0 10px rgba(0,255,255,0.4);
+}
+body.neon-theme .bot-select label {
+  color: #ffdd00; text-shadow: 0 0 10px #ffdd00;
+}
+body.neon-theme .bot-select select {
+  background: #0d0020; color: #00ffff; border: 2px solid #ff00ff;
+  box-shadow: 0 0 12px rgba(255,0,255,0.4);
+}
+body.neon-theme #startBtn {
+  background: linear-gradient(135deg, #ff0088, #ff00ff);
+  color: #ffffff; box-shadow: 0 0 25px rgba(255,0,136,0.6);
+  text-shadow: 0 0 10px #ffffff;
+}
+body.neon-theme #startBtn:hover {
+  transform: scale(1.05); box-shadow: 0 0 35px rgba(255,0,255,0.8);
+}
+body.neon-theme .version-history {
+  background: rgba(10, 0, 20, 0.85); border: 1px solid #ff00ff;
+  box-shadow: 0 0 15px rgba(255,0,255,0.3);
+}
+body.neon-theme .version-history h3 { color: #ffdd00; text-shadow: 0 0 10px #ffdd00; }
+body.neon-theme .version-history li { border-left: 2px solid #00ffff; }
+body.neon-theme .version-history li strong { color: #00ffff; }
+
+body.neon-theme #gameOver {
+  background: rgba(5,0,16,0.9);
+}
+body.neon-theme #gameOver h1 {
+  text-shadow: 0 0 30px #ff0055; color: #ff0055;
+}
+
+body.neon-theme #inventoryScreen {
+  background: rgba(5,0,16,0.85);
+}
+body.neon-theme #inventoryScreen .panel {
+  background: #0d0020; border: 2px solid #ff00ff;
+  box-shadow: 0 0 25px rgba(255,0,255,0.4);
+}
+body.neon-theme .inv-title { color: #00ffff; text-shadow: 0 0 10px #00ffff; }
+body.neon-theme .inv-slot { border: 1px solid rgba(0,255,255,0.2); }
+body.neon-theme .inv-ammo { color: #00ffff; }
+body.neon-theme .inv-btn { background: #ff0055; box-shadow: 0 0 10px rgba(255,0,85,0.4); }
+body.neon-theme .inv-btn:hover { background: #ff2277; }
+body.neon-theme .stat { background: rgba(255,0,255,0.1); border: 1px solid rgba(255,0,255,0.3); }
+body.neon-theme .stat-value { color: #ffdd00; text-shadow: 0 0 8px #ffdd00; }
+body.neon-theme .close-inv {
+  background: linear-gradient(135deg, #ff0088, #ff00ff); color: #ffffff;
+  box-shadow: 0 0 15px rgba(255,0,255,0.4);
+}
+
+body.neon-theme #matchReport {
+  background: rgba(5,0,16,0.9);
+}
+body.neon-theme #matchReport .report-panel {
+  background: linear-gradient(135deg, #0d0020, #1a0040);
+  border: 2px solid #00ffff; box-shadow: 0 0 30px rgba(0,255,255,0.4);
+}
+body.neon-theme #reportTitle { text-shadow: 0 0 25px currentColor; }
+body.neon-theme .report-section { border: 1px solid rgba(255,0,255,0.2); }
+body.neon-theme .report-section h2 {
+  color: #ffdd00; border-bottom: 1px solid #ff00ff; text-shadow: 0 0 10px #ffdd00;
+}
+body.neon-theme .report-row span:last-child { color: #00ffff; }
+body.neon-theme .report-weapon-entry {
+  background: rgba(255,0,255,0.1); border: 1px solid rgba(255,0,255,0.3);
+}
+body.neon-theme .report-weapon-entry strong { color: #ffdd00; }
+body.neon-theme .report-play-btn {
+  background: linear-gradient(135deg, #00ff88, #00ffff); color: #050010;
+  box-shadow: 0 0 20px rgba(0,255,255,0.6);
+}
+
+body.neon-theme #settingsGear { color: #00ffff; text-shadow: 0 0 8px #00ffff; }
+body.neon-theme #fpsDisplay {
+  background: rgba(10,0,20,0.85); border: 1px solid #88ff00;
+  box-shadow: 0 0 8px rgba(136,255,0,0.4);
+}
+body.neon-theme .settings-dropdown {
+  background: rgba(10,0,20,0.95); border: 1px solid #ff00ff;
+  box-shadow: 0 0 15px rgba(255,0,255,0.4);
+}
+body.neon-theme .settings-dropdown .setting-row:hover { background: rgba(255,0,255,0.15); }
+body.neon-theme .settings-dropdown .toggle-btn.on {
+  background: #00ff88; color: #050010; box-shadow: 0 0 8px #00ff88;
+}
